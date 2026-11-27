@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sy. No. 18/8 — Family Land Portfolio &amp; Payment Dashboard</title>
+<style>
+  :root {
+    --bg-canvas: #eef2f6;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border-color: #dbe3ed;
+    --border-strong: #cbd5e1;
+
+    --sapphire-700: #1d4ed8;
+    --sapphire-600: #2563eb;
+    --sapphire-50: #eff6ff;
+    --sapphire-200: #bfdbfe;
+
+    --emerald-700: #047857;
+    --emerald-600: #059669;
+    --emerald-50: #ecfdf5;
+    --emerald-200: #a7f3d0;
+
+    --violet-700: #6d28d9;
+    --violet-600: #7c3aed;
+    --violet-50: #f5f3ff;
+    --violet-200: #ddd6fe;
+
+    --amber-700: #b45309;
+    --amber-600: #d97706;
+    --amber-50: #fffbeb;
+    --amber-200: #fde68a;
+
+    --teal-700: #0f766e;
+    --teal-600: #0d9488;
+    --teal-50: #f0fdfa;
+    --teal-200: #99f6e4;
+
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Deep Slate-Navy Executive Gradient Header */
+  .exec-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+    color: #ffffff;
+    padding: 24px 0 26px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exec-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .eyebrow-tag {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #93c5fd;
+    background: rgba(37, 99, 235, 0.28);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+
+  .settled-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #ecfdf5;
+    background: rgba(5, 150, 105, 0.45);
+    border: 1px solid rgba(110, 231, 183, 0.7);
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+
+  .settled-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+  }
+
+  .exec-header h1 {
+    font-size: 1.54rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .header-meta {
+    margin-top: 5px;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+  }
+
+  .btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 11px;
+    font-size: 0.89rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    transition: background 0.15s ease;
+  }
+
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  /* Main Stack */
+  .main-content {
+    padding: 22px 0 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 20px;
+  }
+
+  /* 2-Column Crisp KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .kpi-card {
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .kpi-card.kpi-sapphire {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 1.5px solid #93c5fd;
+    border-left: 6px solid #1d4ed8;
+  }
+
+  .kpi-card.kpi-emerald {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 1.5px solid #6ee7b7;
+    border-left: 6px solid #047857;
+  }
+
+  .kpi-card.kpi-violet {
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+    border: 1.5px solid #c4b5fd;
+    border-left: 6px solid #6d28d9;
+  }
+
+  .kpi-card.kpi-amber {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid #fcd34d;
+    border-left: 6px solid #b45309;
+  }
+
+  .kpi-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .kpi-label {
+    font-size: 0.77rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .kpi-sapphire .kpi-label { color: #1e40af; }
+  .kpi-emerald .kpi-label { color: #065f46; }
+  .kpi-violet .kpi-label { color: #5b21b6; }
+  .kpi-amber .kpi-label { color: #92400e; }
+
+  .kpi-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+  }
+
+  .kpi-sapphire .kpi-value { color: #1e3a8a; }
+  .kpi-emerald .kpi-value { color: #064e3b; }
+  .kpi-violet .kpi-value { color: #4c1d95; }
+  .kpi-amber .kpi-value { color: #78350f; }
+
+  .kpi-sub {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .kpi-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .kpi-sapphire .kpi-icon-box { background: #1d4ed8; color: #ffffff; }
+  .kpi-emerald .kpi-icon-box { background: #047857; color: #ffffff; }
+  .kpi-violet .kpi-icon-box { background: #6d28d9; color: #ffffff; }
+  .kpi-amber .kpi-icon-box { background: #b45309; color: #ffffff; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+  }
+
+  .badge-emerald { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-200); }
+  .badge-sapphire { background: var(--sapphire-50); color: var(--sapphire-700); border: 1px solid var(--sapphire-200); }
+  .badge-violet { background: var(--violet-50); color: var(--violet-700); border: 1px solid var(--violet-200); }
+  .badge-amber { background: var(--amber-50); color: var(--amber-700); border: 1px solid var(--amber-200); }
+  .badge-teal { background: var(--teal-50); color: var(--teal-700); border: 1px solid var(--teal-200); }
+
+  /* Section Headers */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: 1.16rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .section-subtitle {
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* Single Inline CAD Toolbar Row */
+  .inline-cad-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+    border: 1.5px solid #bfdbfe;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+  }
+
+  .inline-left-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .plot-pill {
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border: 1.5px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .plot-pill:hover {
+    border-color: var(--sapphire-600);
+    background: var(--sapphire-50);
+  }
+
+  .plot-pill.active {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+    color: #ffffff;
+    border-color: #1e40af;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.24);
+  }
+
+  .toolbar-divider {
+    width: 1.5px;
+    height: 24px;
+    background: #cbd5e1;
+  }
+
+  .layer-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .layer-toggles label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+    background: #ffffff;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .layer-toggles label:hover { border-color: #0d9488; }
+  .layer-toggles input[type="checkbox"] { width: 15px; height: 15px; accent-color: #0d9488; cursor: pointer; }
+
+  /* Two-Column CAD + Plot Inspector */
+  .cad-grid {
+    display: grid;
+    grid-template-columns: 1.38fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .cad-frame {
+    background: #ffffff;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 10px;
+  }
+
+  svg#surveySvg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+
+  .cad-plot-group { cursor: pointer; }
+  .cad-poly { transition: opacity 0.15s ease, stroke-width 0.15s ease; }
+  .cad-plot-group:hover .cad-poly { opacity: 0.93; }
+
+  .cad-caption-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .legend-inline { display: flex; flex-wrap: wrap; gap: 12px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  /* Right Inspector Panel */
+  .inspector-panel {
+    background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1.5px solid #bfdbfe;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .inspector-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+    color: #ffffff;
+    padding: 13px 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .inspector-kicker {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #93c5fd;
+    font-weight: 800;
+  }
+
+  .inspector-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 2px;
+  }
+
+  .stat-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 11px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.87rem;
+  }
+
+  .stat-row .k { color: var(--text-secondary); font-weight: 600; }
+  .stat-row .v { color: var(--text-primary); font-weight: 800; text-align: right; }
+
+  .stat-row.row-emerald { background: var(--emerald-50); border-color: var(--emerald-200); }
+  .stat-row.row-emerald .v { color: var(--emerald-700); font-size: 0.96rem; }
+
+  .dim-box {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+
+  .dim-box-title {
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sapphire-700);
+    margin-bottom: 5px;
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+    font-size: 0.81rem;
+  }
+
+  .dim-grid div { color: var(--text-secondary); }
+  .dim-grid strong { color: var(--text-primary); }
+
+  .info-callout {
+    background: var(--amber-50);
+    border: 1px solid var(--amber-200);
+    color: #78350f;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    line-height: 1.45;
+  }
+
+  .info-callout.teal-callout {
+    background: var(--teal-50);
+    border-color: var(--teal-200);
+    color: #115e59;
+  }
+
+  /* Conditional Plot 18/8D Settlement & Split Section */
+  .section-18d {
+    display: none;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .section-18d.visible {
+    display: grid;
+  }
+
+  .card-accent-teal {
+    border-top: 4.5px solid #0d9488;
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 28%);
+  }
+
+  .card-accent-sapphire {
+    border-top: 4.5px solid #1d4ed8;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 28%);
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .mode-btn.active {
+    background: #ffffff;
+    color: var(--sapphire-700);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .stacked-bar {
+    width: 100%;
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    margin: 12px 0 7px;
+  }
+
+  .bar-seg { height: 100%; }
+
+  .bar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .canvas-wrap {
+    width: 100%;
+    height: 265px;
+    position: relative;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Tables */
+  .table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: #ffffff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+    text-align: left;
+  }
+
+  thead th {
+    background: linear-gradient(90deg, #f1f5f9 0%, #eff6ff 100%);
+    color: #1e293b;
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 11px 11px;
+    border-bottom: 1.5px solid var(--border-strong);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.clickable-row { cursor: pointer; transition: background 0.12s ease; }
+  tbody tr.clickable-row:hover { background: #eff6ff; }
+  tbody tr.selected-row { background: #dbeafe; }
+
+  tfoot td {
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    font-weight: 800;
+    padding: 12px 11px;
+    font-size: 0.88rem;
+  }
+
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Rate Control Bar */
+  .rate-control-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: linear-gradient(90deg, #f5f3ff 0%, #fffbeb 100%);
+    border: 1.5px solid #ddd6fe;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+  }
+
+  .slider-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .slider-box input[type="range"] { width: 170px; accent-color: #6d28d9; cursor: pointer; }
+
+  .rate-readout {
+    background: #6d28d9;
+    color: #ffffff;
+    padding: 4px 11px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  /* Commercial Benchmark Cards */
+  .comm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .comm-card {
+    border-radius: var(--radius-md);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .comm-card.c-blue { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); border: 1.5px solid #bfdbfe; border-top: 4px solid #1d4ed8; }
+  .comm-card.c-amber { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); border: 1.5px solid #fde68a; border-top: 4px solid #d97706; }
+  .comm-card.c-teal { background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); border: 1.5px solid #99f6e4; border-top: 4px solid #0d9488; }
+  .comm-card.c-violet { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); border: 1.5px solid #ddd6fe; border-top: 4px solid #6d28d9; }
+
+  .comm-title { font-size: 0.96rem; font-weight: 800; color: var(--text-primary); }
+  .comm-rate { font-size: 1.14rem; font-weight: 800; color: #1e3a8a; }
+  .comm-card.c-amber .comm-rate { color: #92400e; }
+  .comm-card.c-teal .comm-rate { color: #115e59; }
+  .comm-card.c-violet .comm-rate { color: #5b21b6; }
+  .comm-desc { font-size: 0.83rem; color: var(--text-secondary); }
+  .comm-footer {
+    padding-top: 8px;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.79rem;
+    font-weight: 700;
+  }
+
+  /* 8 km Radius Radar Map + Live Google Maps View */
+  .map-pin-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .map-pin-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    border: 1.5px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .map-pin-btn:hover { border-color: #0d9488; background: #f0fdfa; }
+  .map-pin-btn.active {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: #0f766e;
+  }
+
+  .gmap-box {
+    border: 1.5px solid #93c5fd;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+
+  .box-subbar {
+    padding: 8px 12px;
+    background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+    border-bottom: 1px solid #bfdbfe;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+
+  .gmap-iframe {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    display: block;
+    flex: 1;
+  }
+
+  .btn-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+    color: #ffffff;
+  }
+
+  .selected-pin-banner {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+    border: 1.5px solid #93c5fd;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  @media (max-width: 1040px) {
+    .cad-grid { grid-template-columns: 1fr; }
+    .section-18d.visible { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .exec-header h1 { font-size: 1.28rem; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .toolbar-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. EXECUTIVE HEADER -->
+  <header class="exec-header">
+    <div class="container header-inner">
+      <div>
+        <div class="eyebrow-row">
+          <span class="eyebrow-tag">Sy. No. 18/8 &bull; Family Land Portfolio</span>
+          <span class="settled-pill"><span class="settled-dot"></span> 100% SETTLED — ₹0 PENDING</span>
+        </div>
+        <h1>Sy. No. 18/8 — Family Land Portfolio &amp; Payment Dashboard</h1>
+        <div class="header-meta">
+          Chikkanahalli–Kamanahalli Village, Sarjapura Hobli, Anekal Taluk &bull; Survey DRG NO./T03ELV/20260405/01
+        </div>
+      </div>
+
+      <div>
+        <a href="https://maps.app.goo.gl/Q2ZJZG3JZ4D7vusUA" target="_blank" rel="noopener noreferrer" class="btn-glass">
+          &#128205; Open Google Maps Pin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- 2. TOP KPI CARDS (2 CARDS IN A ROW, COMPACT, VIBRANT, NO PENDING CARD) -->
+    <section class="kpi-grid">
+      <div class="card kpi-card kpi-sapphire">
+        <div class="kpi-text">
+          <div class="kpi-label">Total Portfolio Land</div>
+          <div class="kpi-value">12.00 Guntas</div>
+          <div class="kpi-sub">13,068 Gross &bull; 11,973 Net sq.ft. (4 Plots)</div>
+        </div>
+        <div class="kpi-icon-box">&#9638;</div>
+      </div>
+
+      <div class="card kpi-card kpi-emerald">
+        <div class="kpi-text">
+          <div class="kpi-label">Total Amount Paid</div>
+          <div class="kpi-value">₹2,90,41,950</div>
+          <div class="kpi-sub">100% Cleared &bull; ₹0 Pending Balance</div>
+        </div>
+        <div class="kpi-icon-box">&#10003;</div>
+      </div>
+
+      <div class="card kpi-card kpi-violet">
+        <div class="kpi-text">
+          <div class="kpi-label">2026 Deal Benchmark</div>
+          <div class="kpi-value">₹4,17,85,770</div>
+          <div class="kpi-sub">At ₹3,490 / net sq.ft. (+43.9% Gain)</div>
+        </div>
+        <div class="kpi-icon-box">&#9733;</div>
+      </div>
+
+      <div class="card kpi-card kpi-amber">
+        <div class="kpi-text">
+          <div class="kpi-label">Next 2 Years Growth (2028)</div>
+          <div class="kpi-value" id="kpi2028Total">₹7,42,32,600</div>
+          <div class="kpi-sub" id="kpi2028Sub">Projected Commercial Rate @ ₹6,200/sft</div>
+        </div>
+        <div class="kpi-icon-box">&#8599;</div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 12-GUNTA CAD SURVEY SKETCH -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Interactive 12-Gunta Survey Sketch (DRG NO./T03ELV/20260405/01)</h2>
+          <p class="section-subtitle">Click any plot on the CAD sketch or toolbar to inspect buyer details, boundary dimensions, and payment records.</p>
+        </div>
+        <span class="badge badge-sapphire">Scale 1:1000 &bull; GRB Survey Engineering Consultancy</span>
+      </div>
+
+      <!-- Inline Toolbar: Plot Buttons + Layer Checkboxes on the SAME Line -->
+      <div class="inline-cad-toolbar">
+        <div class="inline-left-controls">
+          <div class="pill-group">
+            <button id="pill-ALL" class="plot-pill active" onclick="selectPlot('ALL')">All 12 Guntas</button>
+            <button id="pill-18/8D" class="plot-pill" onclick="selectPlot('18/8D')">Plot 18/8D</button>
+            <button id="pill-18/8C" class="plot-pill" onclick="selectPlot('18/8C')">Plot 18/8C</button>
+            <button id="pill-18/8B" class="plot-pill" onclick="selectPlot('18/8B')">Plot 18/8B</button>
+            <button id="pill-18/8A" class="plot-pill" onclick="selectPlot('18/8A')">Plot 18/8A</button>
+          </div>
+
+          <span class="toolbar-divider"></span>
+
+          <div class="layer-toggles">
+            <label><input type="checkbox" checked onchange="toggleLayer('layerFence', this.checked)"> Fence Line</label>
+            <label><input type="checkbox" checked onchange="toggleLayer('layerDims', this.checked)"> Dimensions</label>
+            <label><input type="checkbox" checked onchange="toggleLayer('layerRoads', this.checked)"> Roads &amp; Gate</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="cad-grid">
+        <!-- SVG CAD Drawing: Plot numbers & net sq.ft. badges sized cleanly INSIDE each polygon, NO Rupee amounts/names/years -->
+        <div class="cad-frame">
+          <svg id="surveySvg" viewBox="0 0 880 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="fenceHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#d97706" stroke-width="2" />
+              </pattern>
+              <pattern id="cadGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#f1f5f9" stroke-width="1" />
+              </pattern>
+            </defs>
+
+            <rect x="0" y="0" width="880" height="500" fill="#ffffff" />
+            <rect x="0" y="0" width="880" height="500" fill="url(#cadGrid)" />
+
+            <!-- North Compass -->
+            <g transform="translate(815, 58)">
+              <circle cx="0" cy="0" r="28" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+              <polygon points="0,-22 6,-4 0,-8 -6,-4" fill="#dc2626" />
+              <polygon points="0,22 6,4 0,8 -6,4" fill="#64748b" />
+              <text x="0" y="-26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">N</text>
+            </g>
+
+            <!-- Roads & Gate Layer -->
+            <g id="layerRoads">
+              <path d="M 165,126 L 835,105" stroke="#ef4444" stroke-width="3.5" fill="none" />
+              <text x="735" y="95" font-size="12" font-weight="800" fill="#b91c1c" letter-spacing="1.4">NORTH ROAD</text>
+
+              <path d="M 55,425 L 165,126" stroke="#ef4444" stroke-width="3" fill="none" />
+              <path d="M 75,432 L 185,134" stroke="#0284c7" stroke-width="3" fill="none" />
+              <line x1="112" y1="330" x2="132" y2="276" stroke="#db2777" stroke-width="6" />
+              <text x="94" y="294" font-size="11" font-weight="800" fill="#be185d" transform="rotate(-69 94,294)">GATE</text>
+              <text x="64" y="366" font-size="10.5" font-weight="700" fill="#0369a1" transform="rotate(-69 64,366)">WEST ROAD</text>
+            </g>
+
+            <!-- Neighboring Survey Numbers -->
+            <text x="275" y="455" font-size="12" font-weight="800" fill="#475569">SY. NO. 18/1</text>
+            <text x="485" y="475" font-size="12" font-weight="800" fill="#475569">SY. NO. 18/4</text>
+            <text x="735" y="340" font-size="12" font-weight="800" fill="#475569">SY. NO. 18/7</text>
+
+            <!-- PLOT 18/8D (Trapezoid X span at y=245 is ~161 to ~319 => width 158px; compact 94x44 box centered at x=240 fits strictly inside) -->
+            <g class="cad-plot-group" onclick="selectPlot('18/8D')">
+              <polygon id="poly-18/8D" class="cad-poly" points="185,148 345,142 292,358 135,322" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5" />
+              <polygon class="fence-strip" points="185,148 345,142 339,167 179,173" fill="url(#fenceHatch)" opacity="0.85" />
+              <rect x="193" y="224" width="94" height="44" rx="7" fill="#ffffff" fill-opacity="0.96" stroke="#0284c7" stroke-width="1.5" />
+              <text x="240" y="242" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">18/8D</text>
+              <text x="240" y="259" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">2,847 sft</text>
+              <g class="fence-label">
+                <rect x="218" y="148" width="60" height="16" rx="4" fill="#fef3c7" stroke="#d97706" />
+                <text x="248" y="160" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">420 sft</text>
+              </g>
+            </g>
+
+            <!-- PLOT 18/8C (Trapezoid X span at y=255 is ~317 to ~449 => width 132px; compact 84x44 box centered at x=383 fits strictly inside) -->
+            <g class="cad-plot-group" onclick="selectPlot('18/8C')">
+              <polygon id="poly-18/8C" class="cad-poly" points="345,142 478,137 418,386 292,358" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+              <polygon class="fence-strip" points="345,142 478,137 473,157 340,162" fill="url(#fenceHatch)" opacity="0.85" />
+              <rect x="341" y="232" width="84" height="44" rx="7" fill="#ffffff" fill-opacity="0.96" stroke="#ca8a04" stroke-width="1.5" />
+              <text x="383" y="250" text-anchor="middle" font-size="12.5" font-weight="800" fill="#854d0e">18/8C</text>
+              <text x="383" y="267" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3,026 sft</text>
+              <g class="fence-label">
+                <rect x="381" y="140" width="58" height="16" rx="4" fill="#fef3c7" stroke="#d97706" />
+                <text x="410" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">241 sft</text>
+              </g>
+            </g>
+
+            <!-- PLOT 18/8B (Trapezoid X span at y=265 is ~448 to ~562 => width 114px; compact 76x44 box centered at x=505 fits strictly inside) -->
+            <g class="cad-plot-group" onclick="selectPlot('18/8B')">
+              <polygon id="poly-18/8B" class="cad-poly" points="478,137 596,133 526,410 418,386" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" />
+              <polygon class="fence-strip" points="478,137 596,133 592,151 474,155" fill="url(#fenceHatch)" opacity="0.85" />
+              <rect x="467" y="242" width="76" height="44" rx="7" fill="#ffffff" fill-opacity="0.96" stroke="#16a34a" stroke-width="1.5" />
+              <text x="505" y="260" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">18/8B</text>
+              <text x="505" y="277" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3,050 sft</text>
+              <g class="fence-label">
+                <rect x="508" y="135" width="56" height="16" rx="4" fill="#fef3c7" stroke="#d97706" />
+                <text x="536" y="147" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">217 sft</text>
+              </g>
+            </g>
+
+            <!-- PLOT 18/8A (Trapezoid X span at y=275 is ~559 to ~665 => width 106px; compact 74x44 box centered at x=612 fits strictly inside) -->
+            <g class="cad-plot-group" onclick="selectPlot('18/8A')">
+              <polygon id="poly-18/8A" class="cad-poly" points="596,133 704,129 624,432 526,410" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <polygon class="fence-strip" points="596,133 704,129 700,147 592,151" fill="url(#fenceHatch)" opacity="0.85" />
+              <rect x="575" y="252" width="74" height="44" rx="7" fill="#ffffff" fill-opacity="0.96" stroke="#ea580c" stroke-width="1.5" />
+              <text x="612" y="270" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9a3412">18/8A</text>
+              <text x="612" y="287" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3,050 sft</text>
+              <g class="fence-label">
+                <rect x="621" y="131" width="56" height="16" rx="4" fill="#fef3c7" stroke="#d97706" />
+                <text x="649" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">217 sft</text>
+              </g>
+            </g>
+
+            <!-- North Fence Line Layer -->
+            <g id="layerFence">
+              <path d="M 105,345 Q 155,195 182,172 L 735,146" stroke="#eab308" stroke-width="3.5" stroke-dasharray="8,4" fill="none" />
+              <text x="742" y="150" font-size="11" font-weight="800" fill="#b45309">FENCE LINE</text>
+            </g>
+
+            <!-- Boundary Dimensions Layer -->
+            <g id="layerDims" font-size="10.5" font-weight="800" fill="#0f172a">
+              <text x="265" y="134" text-anchor="middle">19.6m [64'-4"]</text>
+              <text x="412" y="129" text-anchor="middle">15.39m [50'-6"]</text>
+              <text x="537" y="124" text-anchor="middle">13.2m [43'-4"]</text>
+              <text x="650" y="120" text-anchor="middle">11.81m [38'-9"]</text>
+
+              <text x="208" y="355" text-anchor="middle" transform="rotate(13 208,355)">17.913m [58'-9"]</text>
+              <text x="352" y="387" text-anchor="middle" transform="rotate(13 352,387)">14.277m [46'-10"]</text>
+              <text x="468" y="413" text-anchor="middle" transform="rotate(13 468,413)">12.2m [40'-0"]</text>
+              <text x="572" y="436" text-anchor="middle" transform="rotate(13 572,436)">10.81m [35'-6"]</text>
+
+              <line x1="130" y1="342" x2="619" y2="452" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" />
+              <text x="365" y="418" text-anchor="middle" fill="#1e293b" transform="rotate(13 365,418)">TOTAL SOUTH: 55.2m [181'-1"]</text>
+
+              <text x="148" y="242" text-anchor="middle" transform="rotate(-68 148,242)">15.325m [50'-3"]</text>
+              <text x="318" y="255" text-anchor="middle" fill="#334155" transform="rotate(-76 318,255)">20.276m [66'-6"]</text>
+              <text x="448" y="268" text-anchor="middle" fill="#334155" transform="rotate(-76 448,268)">24.114m [79'-1"]</text>
+              <text x="561" y="280" text-anchor="middle" fill="#334155" transform="rotate(-76 561,280)">27.419m [89'-11"]</text>
+              <text x="678" y="288" text-anchor="middle" transform="rotate(-75 678,288)">30.4m [99'-9"]</text>
+            </g>
+          </svg>
+
+          <div class="cad-caption-bar">
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch" style="background:#fef3c7; border:1px solid #d97706;"></span> Hatched = Deducted Fence Margin</span>
+              <span class="legend-item"><span class="swatch" style="background:#ef4444;"></span> Red = Road Edge</span>
+            </div>
+            <span>Click any plot to inspect</span>
+          </div>
+        </div>
+
+        <!-- Selected Plot Complete Payment & Buyer Details Panel -->
+        <aside id="plotInspectorCard" class="inspector-panel">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. CONDITIONAL SECTION: ONLY SHOWN WHEN PLOT 18/8D IS SELECTED -->
+    <section id="section18D" class="section-18d">
+      <div class="card card-accent-teal">
+        <div class="section-head" style="margin-bottom:6px;">
+          <div>
+            <h2 class="section-title">Plot 18/8D — 100% Settlement Breakdown (Hemanth Reddy &amp; Kartheek Reddy)</h2>
+            <p class="section-subtitle" id="subtitle18D">Agreed Net Area: 2,847 sq.ft. @ ₹3,490/sq.ft. = ₹99,36,030 | Settled 100% at ₹99,30,000 (₹6,030 round-off adjustment)</p>
+          </div>
+          <div class="mode-switch">
+            <button id="btnModeRounded" class="mode-btn active" onclick="setMathMode('rounded')">Rounded Paid (₹99.30L)</button>
+            <button id="btnModeExact" class="mode-btn" onclick="setMathMode('exact')">Exact Area Calc (₹99.36L)</button>
+          </div>
+        </div>
+
+        <div class="stacked-bar">
+          <div class="bar-seg" style="width:50.35%; background:#1d4ed8;" title="5 Cheques: ₹50,00,000"></div>
+          <div class="bar-seg" style="width:26.18%; background:#0d9488;" title="Online Transfer: ₹26,00,000"></div>
+          <div class="bar-seg" style="width:10.07%; background:#7c3aed;" title="2 Cheques: ₹10,00,000"></div>
+          <div class="bar-seg" style="width:8.36%; background:#d97706;" title="Cash: ₹8,30,000"></div>
+          <div class="bar-seg" style="width:5.04%; background:#059669;" title="Final Settlement Cheque: ₹5,00,000"></div>
+        </div>
+
+        <div class="bar-legend">
+          <span class="legend-item"><span class="swatch" style="background:#1d4ed8;"></span> 5 Cheques (50.4%)</span>
+          <span class="legend-item"><span class="swatch" style="background:#0d9488;"></span> Online (26.2%)</span>
+          <span class="legend-item"><span class="swatch" style="background:#7c3aed;"></span> 2 Cheques (10.1%)</span>
+          <span class="legend-item"><span class="swatch" style="background:#d97706;"></span> Cash (8.4%)</span>
+          <span class="legend-item"><span class="swatch" style="background:#059669;"></span> Final Cheque (5.0%)</span>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Payment Tranche</th>
+                <th>Instrument / Details</th>
+                <th class="num">Amount Paid (₹)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>5 Cheques (Batch 1)</strong></td>
+                <td>5 Cheques</td>
+                <td class="num"><strong>₹50,00,000</strong></td>
+                <td><span class="badge badge-emerald">Paid</span></td>
+              </tr>
+              <tr>
+                <td><strong>Online Bank Transfer</strong></td>
+                <td>NEFT / RTGS Transfer</td>
+                <td class="num"><strong>₹26,00,000</strong></td>
+                <td><span class="badge badge-emerald">Paid</span></td>
+              </tr>
+              <tr>
+                <td><strong>2 Cheques (Batch 2)</strong></td>
+                <td>2 Cheques</td>
+                <td class="num"><strong>₹10,00,000</strong></td>
+                <td><span class="badge badge-emerald">Paid</span></td>
+              </tr>
+              <tr>
+                <td><strong>Cash Payment</strong></td>
+                <td>Cash</td>
+                <td class="num"><strong>₹8,30,000</strong></td>
+                <td><span class="badge badge-emerald">Paid</span></td>
+              </tr>
+              <tr>
+                <td><strong>Final Settlement Cheque</strong></td>
+                <td>1 Cheque (Final Balance)</td>
+                <td class="num"><strong>₹5,00,000</strong></td>
+                <td><span class="badge badge-emerald">Cleared via Cheque</span></td>
+              </tr>
+              <tr id="varianceRow" style="display:none; background:#fffbeb;">
+                <td><strong>Exact Area Rate Round-Off</strong></td>
+                <td>2,847 sq.ft. &times; ₹3,490 &minus; ₹99,30,000</td>
+                <td class="num" style="color:var(--amber-700);"><strong>₹6,030</strong></td>
+                <td><span class="badge badge-amber">Round-Off Adj.</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" id="footerLabel18D">TOTAL SETTLED FOR PLOT 18/8D (8 CHEQUES + ONLINE + CASH)</td>
+                <td class="num" style="color:#6ee7b7;" id="footerTotal18D">₹99,30,000</td>
+                <td>100% SETTLED</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-accent-sapphire" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h2 class="section-title">Plot 18/8D Payment Mode Split (100% Cleared)</h2>
+          <p class="section-subtitle">Cheques (8 Cheques): ₹65,00,000 &bull; Online Transfer: ₹26,00,000 &bull; Cash: ₹8,30,000</p>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="chart18D"></canvas>
+        </div>
+        <div style="padding-top:10px; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; font-size:0.83rem; color:var(--text-secondary); font-weight:700;">
+          <span>Bank / Cheque Trail: ₹91,00,000 (91.7%)</span>
+          <span>Cash: ₹8,30,000 (8.3%)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAMILY PORTFOLIO SUMMARY TABLE (NO PENDING COLUMN) -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Family Portfolio Summary Table (All 12.00 Guntas)</h2>
+          <p class="section-subtitle">Click any plot row to select it on the CAD survey viewer and inspect complete payment details</p>
+        </div>
+        <span class="badge badge-emerald">4 Subdivided Plots &bull; 100% Paid</span>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Plot No.</th>
+              <th>Buyer Name(s)</th>
+              <th>Purchase Year</th>
+              <th class="num">Gross Area (sft)</th>
+              <th class="num">Fence Margin (sft)</th>
+              <th class="num">Net Area (sft)</th>
+              <th>Purchase Rate</th>
+              <th class="num">Total Paid (₹)</th>
+              <th class="num">Current Value (@ ₹3,490/net sft)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="portfolioTableBody">
+            <!-- Populated dynamically by JS -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">TOTAL PORTFOLIO (12.00 GUNTAS)</td>
+              <td class="num">13,068 sft</td>
+              <td class="num" style="color:#fcd34d;">-1,095 sft</td>
+              <td class="num" style="color:#93c5fd;">11,973 sft</td>
+              <td>Blended ₹2,426/net sft</td>
+              <td class="num" style="color:#6ee7b7;">₹2,90,41,950</td>
+              <td class="num" style="color:#ddd6fe;">₹4,17,85,770</td>
+              <td>100% PAID</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. GROWTH & PROFIT VALUATION CHART + NEXT 2 YEARS COMMERCIAL GROWTH (2028 OUTLOOK) -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Growth &amp; Profit Valuation Chart — Next 2 Years Commercial Growth (2028 Outlook)</h2>
+          <p class="section-subtitle">Comparing Acquisition Cost Paid, 2026 Deal Benchmark (@ ₹3,490/net sft), and 2028 Commercial Site Projection across all 4 plots</p>
+        </div>
+        <span class="badge badge-amber" id="gain2028Badge">+₹4,51,90,650 (+155.6% Projected Gain by 2028)</span>
+      </div>
+
+      <div class="rate-control-bar">
+        <div class="pill-group" id="rate2028Pills">
+          <button class="plot-pill" onclick="setRate2028(5200, this)">₹5,200/sft Conservative</button>
+          <button class="plot-pill active" onclick="setRate2028(6200, this)">₹6,200/sft Base Commercial</button>
+          <button class="plot-pill" onclick="setRate2028(7500, this)">₹7,500/sft High Commercial</button>
+          <button class="plot-pill" onclick="setRate2028(9000, this)">₹9,000/sft Prime Frontage</button>
+        </div>
+        <div class="slider-box">
+          <span>2028 Projected Rate:</span>
+          <input type="range" id="rate2028Slider" min="4000" max="10000" step="50" value="6200" oninput="setRate2028(Number(this.value), null)">
+          <span class="rate-readout" id="rate2028Readout">₹6,200 / sq.ft.</span>
+        </div>
+      </div>
+
+      <div style="width:100%; height:330px; position:relative; margin-bottom:18px;">
+        <canvas id="growthChart"></canvas>
+      </div>
+
+      <!-- Commercial Site Benchmarks Cards (Commercial Sites ONLY — NO residential apartments) -->
+      <div class="comm-grid">
+        <div class="comm-card c-blue">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge badge-sapphire">~2.4 – 4.5 km</span>
+              <span style="font-size:0.75rem; font-weight:800; color:#1d4ed8;">SH-35 COMMERCIAL</span>
+            </div>
+            <div class="comm-title">Sarjapura Main Road Commercial Belt</div>
+            <div class="comm-rate">₹7,500 – ₹10,500 / sq.ft.</div>
+            <p class="comm-desc" style="margin-top:6px;">High-street retail, banking branches, clinics, and commercial office plots along SH-35 and Sarjapura Town junction.</p>
+          </div>
+          <div class="comm-footer">
+            <span style="color:#1e40af;">Commercial Sites</span>
+            <span style="color:#047857;">3.1x–4.3x our cost</span>
+          </div>
+        </div>
+
+        <div class="comm-card c-amber">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge badge-amber">~6.0 – 7.8 km</span>
+              <span style="font-size:0.75rem; font-weight:800; color:#b45309;">NH-44 COMMERCIAL</span>
+            </div>
+            <div class="comm-title">Attibele–NH 44 Commercial Corridor</div>
+            <div class="comm-rate">₹5,800 – ₹8,500 / sq.ft.</div>
+            <p class="comm-desc" style="margin-top:6px;">Industrial-commercial parks, warehousing hubs, and highway commercial plots along the Hosur Road / Attibele junction.</p>
+          </div>
+          <div class="comm-footer">
+            <span style="color:#92400e;">Commercial / Industrial</span>
+            <span style="color:#047857;">2.4x–3.5x our cost</span>
+          </div>
+        </div>
+
+        <div class="comm-card c-teal">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge badge-teal">~5.2 km</span>
+              <span style="font-size:0.75rem; font-weight:800; color:#0f766e;">STRR INTERCHANGE</span>
+            </div>
+            <div class="comm-title">STRR Ring Road Commercial Zone</div>
+            <div class="comm-rate">₹5,500 – ₹8,000 / sq.ft.</div>
+            <p class="comm-desc" style="margin-top:6px;">Satellite Town Ring Road (NH-948A) interchange belt driving commercial land appreciation across Chikkanahalli–Kamanahalli.</p>
+          </div>
+          <div class="comm-footer">
+            <span style="color:#115e59;">STRR Commercial Belt</span>
+            <span style="color:#047857;">2.3x–3.3x our cost</span>
+          </div>
+        </div>
+
+        <div class="comm-card c-violet">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge badge-violet">~7.5 – 11.0 km</span>
+              <span style="font-size:0.75rem; font-weight:800; color:#6d28d9;">IT FEEDER FRONTAGE</span>
+            </div>
+            <div class="comm-title">Dommasandra–Varthur Commercial Frontage</div>
+            <div class="comm-rate">₹9,000 – ₹13,500 / sq.ft.</div>
+            <p class="comm-desc" style="margin-top:6px;">Commercial retail complexes, showrooms, and workspaces serving the Dommasandra–Gunjur–Varthur tech corridor.</p>
+          </div>
+          <div class="comm-footer">
+            <span style="color:#5b21b6;">Commercial Frontage</span>
+            <span style="color:#047857;">3.7x–5.6x our cost</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE 8 KM RADIUS PIN MAP + LIVE GOOGLE MAPS VIEW -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Interactive 8 km Radius Pin Map &amp; Live Google Maps View</h2>
+          <p class="section-subtitle">Focused 8 km radius map showing Our Property (Sy. No. 18/8), KHP City, Sipani City, and The Prestige City — click any pin to sync the radar and live Google Maps view</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div class="mode-switch">
+            <button id="btnMapRoadmap" class="mode-btn active" onclick="setGoogleMapType('m')">Roadmap</button>
+            <button id="btnMapSatellite" class="mode-btn" onclick="setGoogleMapType('k')">Satellite</button>
+          </div>
+          <a href="https://maps.app.goo.gl/Q2ZJZG3JZ4D7vusUA" target="_blank" rel="noopener noreferrer" class="btn-map-link">
+            &#128205; Open Exact Pin
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin Selector Pills -->
+      <div class="map-pin-pills" id="pinPillsBar">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Side-by-Side 8 km Radius Radar Map & Embedded Live Google Maps -->
+      <div class="dual-map-grid">
+        <!-- Left: Interactive 8 km Radius Visual Radar Map -->
+        <div class="radar-box">
+          <div class="box-subbar">
+            <span>8 km Radius Spatial Pin Map (Center: Sy. No. 18/8)</span>
+            <span>Rings: 2 km &bull; 5 km &bull; 8 km</span>
+          </div>
+          <svg id="radar8kmSvg" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="600" height="420" fill="#f1f5f9" />
+
+            <!-- Distance Rings centered at (300, 225) where 1 km = 23 px (8 km = 184 px) -->
+            <circle cx="300" cy="225" r="184" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+            <circle cx="300" cy="225" r="115" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />
+            <circle cx="300" cy="225" r="46" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+
+            <!-- Ring Distance Labels -->
+            <text x="300" y="176" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563eb">2 km</text>
+            <text x="300" y="107" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">5 km</text>
+            <text x="300" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">8 km Radius Limit</text>
+    <!-- 7. LIVE GOOGLE MAPS VIEW -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Live Google Maps View</h2>
+          <p class="section-subtitle">Interactive Google Maps view showing Our Property (Sy. No. 18/8), KHP City, Sipani City, and The Prestige City — click any pin to jump directly on the map</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div class="mode-switch">
+            <button id="btnMapRoadmap" class="mode-btn active" onclick="setGoogleMapType('m')">Roadmap</button>
+            <button id="btnMapSatellite" class="mode-btn" onclick="setGoogleMapType('k')">Satellite</button>
+          </div>
+          <a href="https://maps.app.goo.gl/Q2ZJZG3JZ4D7vusUA" target="_blank" rel="noopener noreferrer" class="btn-map-link">
+            &#128205; Open Exact Pin
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin Selector Pills -->
+      <div class="map-pin-pills" id="pinPillsBar">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Full-Width Embedded Live Google Maps -->
+      <div class="gmap-box">
+        <div class="box-subbar">
+          <span id="gmapBarTitle">Live Google Maps — Our Property: Sy. No. 18/8</span>
+          <span id="gmapBarDist">0.0 km</span>
+        </div>
+        <iframe
+          id="googleMapIframe"
+          class="gmap-iframe"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=12.8645,77.7915&t=m&z=15&output=embed"
+          title="Google Maps — Sy. No. 18/8 Chikkanahalli-Kamanahalli">
+        </iframe>
+      </div>
+
+      <!-- Active Pin Detail Banner -->
+      <div id="activePinBanner" class="selected-pin-banner">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+<script>
+// ... existing code ... -->
